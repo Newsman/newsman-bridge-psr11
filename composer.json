@@ -1,0 +1,63 @@
+{
+    "name": "newsman/newsman-bridge-psr11",
+    "description": "Use the NewsMAN PHP SDK with any PSR-11 container: factories for the API client and the helpers, a config provider for Laminas and Mezzio, definitions for PHP-DI (Slim), a console command",
+    "type": "library",
+    "keywords": ["newsman", "psr-11", "container", "laminas", "mezzio", "slim", "php-di", "email", "newsletter", "sms"],
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "newsman/newsman-sdk-php": "^1.0",
+        "psr/container": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "laminas/laminas-servicemanager": "^3.17 || ^4.0",
+        "php-di/php-di": "^6.4 || ^7.0",
+        "phpunit/phpunit": "^9.6",
+        "psr/log": "^1.1 || ^2.0 || ^3.0",
+        "symfony/console": "^5.4 || ^6.4 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/console": "For Console\\NewsmanCommand (laminas-cli, or a console application of your own)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Newsman\\Bridge\\Psr11\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Newsman\\Bridge\\Psr11\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-sdk-php.git",
+            "no-api": true
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        },
+        "laminas": {
+            "config-provider": "Newsman\\Bridge\\Psr11\\ConfigProvider",
+            "module": "Newsman\\Bridge\\Psr11"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
